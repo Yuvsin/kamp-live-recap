@@ -1,0 +1,110 @@
+:root {
+  --kamp-lime: #b3ff26;
+  --kamp-muted: #b9bcb0;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 68rem;
+}
+
+.st-key-summary [data-testid="stMetric"],
+.st-key-next-stream [data-testid="stMetric"] {
+  border: 1px solid #363a2d;
+  background: #141511;
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+}
+
+.st-key-summary [data-testid="stMetricValue"],
+.st-key-next-stream [data-testid="stMetricValue"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.st-key-summary [data-testid="stMetricValue"] {
+  color: var(--kamp-lime);
+}
+
+:is(.st-key-interval-table, .st-key-product-table) table {
+  table-layout: fixed;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.st-key-interval-table, .st-key-product-table) table :is(th, td) {
+  padding: 0.56rem 0.8rem;
+  vertical-align: middle;
+  text-align: left;
+}
+
+:is(.st-key-interval-table, .st-key-product-table) thead th {
+  background: #1b2014;
+  color: var(--kamp-lime);
+}
+
+:is(.st-key-interval-table, .st-key-product-table) tbody tr:nth-child(even) {
+  background: #151613;
+}
+
+:is(.st-key-interval-table, .st-key-product-table) :is(th, td):nth-child(n+3) {
+  text-align: right;
+}
+
+:is(.st-key-interval-table, .st-key-product-table) :is(th, td):last-child {
+  text-align: right !important;
+}
+
+.st-key-interval-table :is(th, td) { width: 20%; }
+.st-key-product-table :is(th, td):nth-child(1) { width: 12%; text-align: center; }
+.st-key-product-table :is(th, td):nth-child(2) { width: 34%; }
+.st-key-product-table :is(th, td):nth-child(3),
+.st-key-product-table :is(th, td):nth-child(4) { width: 15%; }
+.st-key-product-table :is(th, td):nth-child(5) { width: 24%; }
+:is(.st-key-interval-table, .st-key-product-table) tbody td:last-child { white-space: nowrap; }
+
+.st-key-next-stream {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border: 1px solid #5d792f;
+  border-top: 3px solid var(--kamp-lime);
+  border-radius: 1rem;
+  background: #151713;
+}
+
+.st-key-next-stream h2 {
+  color: var(--kamp-lime);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.045em;
+}
+
+.st-key-next-stream h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+}
+
+.st-key-next-stream [data-testid="stCaptionContainer"] p { color: var(--kamp-muted); }
+
+.st-key-next-stream [data-testid="stDownloadButton"] button {
+  color: #10140c;
+  background: var(--kamp-lime);
+  border: 1px solid var(--kamp-lime);
+  border-radius: 999px;
+}
+
+.st-key-next-stream [data-testid="stDownloadButton"] button:hover {
+  background: #d1ff88;
+}
+
+@media (max-width: 600px) {
+  :is(.st-key-interval-table, .st-key-product-table) table :is(th, td) {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.82rem;
+  }
+  :is(.st-key-interval-table, .st-key-product-table) table p {
+    font-size: inherit;
+  }
+  .st-key-interval-table :is(th, td):last-child { width: 25%; }
+  .st-key-interval-table :is(th, td):nth-child(1) { width: 19%; }
+  .st-key-interval-table :is(th, td):nth-child(2) { width: 18%; }
+  .st-key-interval-table :is(th, td):nth-child(4) { width: 18%; }
+}
